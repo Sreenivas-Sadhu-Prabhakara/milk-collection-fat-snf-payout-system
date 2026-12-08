@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Milk collection fat/SNF payout app for village dairy centres · Open MSME</title>
+<meta name="description" content="Free offline app for village milk collection centres: record each farmer's milk, fat and SNF every shift, price it from your rate chart, and run the ten-day payout with a member passbook. Data stays on the device.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Milk collection fat/SNF payout app for village dairy centres">
+<meta property="og:description" content="Per-shift milk register, two-axis fat/SNF rate chart, deductions, payout sheet and member passbook. Offline, no account, MIT licensed.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">milk collection payout</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Agriculture &amp; dairy · India + Philippines</div>
+      <h1>Milk collection fat/SNF payout app for village dairy centres</h1>
+      <p class="lede">Twice a day the farmers line up with their cans. The clerk types the member number, the litres, the fat and the SNF; the app reads the rate off your chart and credits the member&rsquo;s passbook. At the end of the ten-day cycle it draws up the payout sheet, takes off cattle feed and advances, and records who was paid &mdash; in place of the paper register and the rate-chart booklet.</p>
+      <div class="who">
+        <span class="pill">Village milk collection centres, dairy cooperative societies and their member farmers</span>
+        <span class="pill reg">Works offline</span>
+        <span class="pill reg">No account</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="prose">
+        <h2>What it does</h2>
+        <p><strong>Shift register.</strong> Pick the day and the shift (morning or evening), type the member number, the quantity and the fat and SNF readings from your analyser. Before you save, the app shows the rate and the amount. One can per member per shift: a re-test replaces the first reading instead of paying twice.</p>
+        <p><strong>Rate chart.</strong> A separate chart for cow and buffalo milk, built the two-axis way &mdash; a price for a kilogram of milk fat plus a price for a kilogram of solids-not-fat &mdash; so every cell from the lowest to the highest fat and SNF is filled in. Any cell can then be set by hand, so the screen matches the printed chart your union or buyer issued to the paisa. Milk below the chart&rsquo;s lowest fat or SNF is recorded as refused, at zero; milk above the top is paid at the top row or column. Changing the chart never reprices milk already taken.</p>
+        <p><strong>Payout cycle.</strong> Ten-day (1&ndash;10, 11&ndash;20, 21&ndash;end of month), fortnightly or weekly. For every member the payout sheet shows the opening balance, the cans, the litres, the quantity-weighted average fat and SNF, the milk value, the deductions (cattle feed, advances, anything else) and what is left to pay. One button records the payments; if deductions are ahead of milk earned, the shortfall carries into the next cycle instead of being paid out as a negative.</p>
+        <p><strong>Member passbook.</strong> Every can, deduction and payment, with a running balance, ready to copy and send to the farmer or read out at the counter.</p>
+
+        <h2>Who it&rsquo;s for</h2>
+        <p>Village milk collection centres &mdash; cooperative society or private agent &mdash; in India and the Philippines that price milk on fat and SNF and settle with their farmers every week to ten days, and that keep that record on paper today. It is built for the counter at six in the morning: a cheap Android phone or the centre&rsquo;s PC, big number fields, no sign-up, no signal needed.</p>
+
+        <h2>Worked example</h2>
+        <p>The example cow chart that ships with the app (replace every number with your own): fat at &#8377;340.00 per kg, SNF at &#8377;230.00 per kg, paid per litre at 1.030 kg per litre.</p>
+      </div>
+      <table class="breakdown">
+        <thead><tr><th>Step</th><th class="num">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Morning, member 1: 10.00 L, fat 3.5 %, SNF 8.5 %</td><td class="num"></td></tr>
+          <tr><td>Fat: 0.035 &times; &#8377;340.00</td><td class="num">&#8377;11.90 / kg</td></tr>
+          <tr><td>SNF: 0.085 &times; &#8377;230.00</td><td class="num">&#8377;19.55 / kg</td></tr>
+          <tr class="sub"><td>Rate per kg of milk</td><td class="num">&#8377;31.45</td></tr>
+          <tr class="sub"><td>Rate per litre: &#8377;31.45 &times; 1.030 = 32.3935, rounded once to the paisa</td><td class="num">&#8377;32.39</td></tr>
+          <tr><td>Amount: 10.00 L &times; &#8377;32.39</td><td class="num">&#8377;323.90</td></tr>
+          <tr><td>Evening: 8.00 L, fat 4.0, SNF 8.6 &rarr; &#8377;34.38 / L</td><td class="num">&#8377;275.04</td></tr>
+          <tr><td>Morning next day: fat 2.5 &mdash; below the chart&rsquo;s 3.0 minimum, refused</td><td class="num">&#8377;0.00</td></tr>
+          <tr><td>Opening balance carried from last cycle</td><td class="num">&#8377;161.95</td></tr>
+          <tr><td>Deduction: cattle feed</td><td class="num neg">&minus;&#8377;500.00</td></tr>
+          <tr class="total"><td>Payable for the cycle (average fat 3.72, SNF 8.54 over 18.00 L)</td><td class="num">&#8377;260.89</td></tr>
+        </tbody>
+      </table>
+      <div class="prose">
+        <p>These exact figures are a unit test in the repository, so the explanation and the arithmetic cannot drift apart. Every amount is held in whole paise (or centavos) and rounded once, half up; nothing is a floating-point number.</p>
+
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>In <em>Rate chart</em>, enter your fat and SNF prices, the unit (litre or kg) and the lowest and highest fat and SNF for cow and buffalo milk. Tap any cell to match your printed chart.</li>
+          <li>In <em>Members</em>, add your farmers with their member number and whether they pour cow or buffalo milk.</li>
+          <li>At each shift, on <em>Collect</em>: member number, quantity, fat, SNF &mdash; check the rate &mdash; save. The shift&rsquo;s totals and average fat/SNF build up underneath, and the shift register copies out as CSV.</li>
+          <li>On a member&rsquo;s page, add deductions (cattle feed, advances) as they happen.</li>
+          <li>At the end of the cycle, open <em>Payout</em>, check the sheet, copy it as CSV for the notice board or the accountant, and press <em>Record payout</em>.</li>
+          <li>Copy a member&rsquo;s passbook for the cycle and send it to them from your own phone.</li>
+        </ol>
+
+        <h2>Build &amp; run</h2>
+        <p>Flutter 3.44 or newer. Runs as an Android app or in a browser on the centre&rsquo;s PC.</p>
+<pre><code>git clone https://github.com/sreenivas-sadhu-prabhakara/milk-collection-fat-snf-payout-system.git
+cd milk-collection-fat-snf-payout-system
+
+flutter pub get
+flutter run                      # connected Android phone or emulator
+flutter run -d chrome            # or in a browser
+
+flutter test                     # rate chart, cycles, payout and passbook rules
+flutter analyze
+
+flutter build apk --release      # Android
+flutter build web --release      # static files for the centre's PC</code></pre>
+
+        <h2>What it stores</h2>
+        <p>One JSON document on the device &mdash; Android&rsquo;s app storage, or the browser&rsquo;s local storage &mdash; holding the charts, the members, every reading, deduction and payment. No account, no server, no sync, no analytics, and the app makes no network calls. Settings has a <em>Copy backup</em> button: since the book lives on one device, take a backup copy regularly.</p>
+
+        <h2>Rules and standards it touches</h2>
+        <p>India: the Food Safety and Standards Act, 2006, and the Food Safety and Standards (Food Products Standards and Food Additives) Regulations, 2011, set minimum fat and SNF for each class of milk, with values that differ by state. The app does not carry those numbers: the lowest fat and SNF on your chart are yours to set &mdash; check current rules for your state and your buyer. Philippines: the National Dairy Authority (Republic Act No. 7884) and the Food and Drug Administration (Republic Act No. 9711) are the bodies that oversee dairy development and food safety; this app keeps a payout record and does not file anything with either.</p>
+      </div>
+
+      <h2>Features</h2>
+      <div class="featgrid">
+        <div class="feat"><h3>Two-axis rate chart</h3><p>Price per kg fat plus price per kg SNF, per litre or per kg, filled for every 0.1 step &mdash; and every cell editable to match a printed chart.</p></div>
+        <div class="feat"><h3>Cow and buffalo</h3><p>A chart for each, chosen automatically from the member&rsquo;s milk type.</p></div>
+        <div class="feat"><h3>Refused and capped milk</h3><p>Below the chart minimum: recorded, paid zero, visible on the passbook. Above the top: paid at the top cell.</p></div>
+        <div class="feat"><h3>One can per shift</h3><p>A second reading for the same member and shift replaces the first instead of double-paying.</p></div>
+        <div class="feat"><h3>Short payout cycles</h3><p>Ten-day, fortnightly or weekly. Opening balance, milk, deductions, paid and payable for every member.</p></div>
+        <div class="feat"><h3>Carry-forward, never negative pay</h3><p>Cattle feed bigger than the milk cheque rolls into the next cycle.</p></div>
+        <div class="feat"><h3>Member passbook</h3><p>Every line with a running balance, copyable as text for the farmer.</p></div>
+        <div class="feat"><h3>CSV out</h3><p>Shift register and payout sheet, ready for a spreadsheet or the society&rsquo;s accountant.</p></div>
+      </div>
+
+      <div class="note">
+        <p><strong>What this app does not do.</strong> It does not read a milk analyser, electronic scale or lactometer &mdash; readings are typed in. It does not work out SNF from a lactometer reading (CLR); enter SNF as your analyser shows it.</p>
+        <p>It holds no statutory fat/SNF standards and no official rate: every price and every minimum in it is yours to set, and the example chart is a placeholder.</p>
+        <p>It does not move money. <em>Record payout</em> writes down that you paid; the cash, UPI or bank transfer is yours. It does not send messages, SMS or WhatsApp &mdash; it copies text for you to send.</p>
+        <p>There is no cloud sync: the book is on one device, two counters cannot share it, and if the device is lost the book goes with it unless you kept the backup. No bonus, incentive, dividend or patronage-refund calculations, no TDS or tax, no milk sales to the union or dispatch reconciliation, no multi-centre roll-up. English-only interface.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
